@@ -75,7 +75,7 @@ Dashboards:
 |---|---|---|---|
 | Web (Supabase sign-in + Google Health) | Web application | `83744150851-vu2gnmvalcrsm27rqlkp0uprenou7pe0.apps.googleusercontent.com` | Redirect URIs: `https://ftgozpdlwcoiwynqcslh.supabase.co/auth/v1/callback` and `https://ftgozpdlwcoiwynqcslh.supabase.co/functions/v1/health-oauth-callback` |
 | Android (debug) | Android | `83744150851-pjmue2tse9gcn8pnnum08sbojtnk7ai0.apps.googleusercontent.com` | Package `com.wearablecompanion.wearable_companion`, SHA-1 of the project owner's debug keystore `3C:19:59:B9:06:40:2F:3F:47:C9:EA:56:69:76:7F:D3:A0:C1:44:0A` |
-| iOS | iOS | `83744150851-ejo5s0dno0ugu4rqb22k0lvv8q6842l4.apps.googleusercontent.com` | Bundle ID `com.houzcetin.wearablecompanion` |
+| iOS | iOS | `83744150851-ejo5s0dno0ugu4rqb22k0lvv8q6842l4.apps.googleusercontent.com` | Bundle ID `com.houzcetin.wearablecompanion` (old app; create a new iOS client for `com.houzcetin.nazir`) |
 
 One web client serves both redirect flows. Its secret is in `.env` only and cannot be viewed again in the console; if it is lost, add a new secret on the client's page.
 
@@ -83,7 +83,7 @@ The Android client is tied to one machine's debug keystore. A teammate building 
 
 ## iOS Google sign-in configuration (done 2026-11-19)
 
-1. In the Google Cloud project's **Google Auth Platform → Clients** (or **APIs & Services → Credentials**), open the **iOS** OAuth client for bundle ID `com.houzcetin.wearablecompanion`. Copy its client ID and **iOS URL scheme** (the reversed client ID). For example, `123-example.apps.googleusercontent.com` becomes `com.googleusercontent.apps.123-example`. If using a downloaded `GoogleService-Info.plist`, these are its `CLIENT_ID` and `REVERSED_CLIENT_ID` values; that file does not need to be added to the app.
+1. In the Google Cloud project's **Google Auth Platform → Clients** (or **APIs & Services → Credentials**), open the **iOS** OAuth client for bundle ID `com.houzcetin.nazir`. Copy its client ID and **iOS URL scheme** (the reversed client ID). For example, `123-example.apps.googleusercontent.com` becomes `com.googleusercontent.apps.123-example`. If using a downloaded `GoogleService-Info.plist`, these are its `CLIENT_ID` and `REVERSED_CLIENT_ID` values; that file does not need to be added to the app.
 2. From the repository root, create the local build settings file:
 
    ```sh
@@ -118,7 +118,7 @@ Verified on 2026-11-19: Xcode build and Google sign-in on an iPhone 17 Pro (iOS 
 
 Needs an active Apple Developer Program membership. Set up once (values go in Codemagic, never in git):
 
-- Apple Developer > Identifiers: the App ID `com.houzcetin.wearablecompanion`.
+- Apple Developer > Identifiers: the App ID `com.houzcetin.nazir`.
 - App Store Connect: an app record with that bundle ID. Its numeric Apple ID (App Information) is `APP_STORE_APPLE_ID`.
 - App Store Connect > Users and Access > Integrations > Team Keys: an API key with the App Manager role. Add it in Codemagic under Team integrations > Developer Portal with the name `codemagic_asc`.
 - Codemagic > app > Environment variables, group `app_config`: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `GOOGLE_WEB_CLIENT_ID`, `GOOGLE_IOS_CLIENT_ID` (mark the keys Secret) and `APP_STORE_APPLE_ID`.

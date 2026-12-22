@@ -9,7 +9,7 @@ Tester: ____________ Date: ____________ iPhone / iOS: ____________ Build (commit
 ## 0. Before you start
 
 - A Mac with a current Xcode, an iPhone cabled to it, and a Google account that is a test user of the Google Cloud project and has set up the Google Health or Fitbit app (see [SETUP.md](SETUP.md)).
-- Bundle ID `com.houzcetin.wearablecompanion`; background task identifier `com.wearablecompanion.workouts.refresh`.
+- Bundle ID `com.houzcetin.nazir`; background task identifier `com.wearablecompanion.workouts.refresh`.
 - Know the pass/fail rule: a step passes only if the app does what **Expected** says without a crash, a stuck spinner or a duplicate entry.
 
 ## 1. Build and install
