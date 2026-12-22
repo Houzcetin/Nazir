@@ -347,7 +347,7 @@ email_optional = false
 # IDs are in docs/SETUP.md. The secret comes from .env and is never committed.
 [auth.external.google]
 enabled = true
-client_id = "83744150851-vu2gnmvalcrsm27rqlkp0uprenou7pe0.apps.googleusercontent.com,83744150851-ejo5s0dno0ugu4rqb22k0lvv8q6842l4.apps.googleusercontent.com,83744150851-pjmue2tse9gcn8pnnum08sbojtnk7ai0.apps.googleusercontent.com"
+client_id = "83744150851-vu2gnmvalcrsm27rqlkp0uprenou7pe0.apps.googleusercontent.com,83744150851-9jn3t7jklot8anochoerc4mf4d3862f5.apps.googleusercontent.com,83744150851-pjmue2tse9gcn8pnnum08sbojtnk7ai0.apps.googleusercontent.com"
 secret = "env(GOOGLE_OAUTH_CLIENT_SECRET)"
 redirect_uri = ""
 url = ""

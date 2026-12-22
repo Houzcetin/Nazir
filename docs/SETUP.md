@@ -1,7 +1,7 @@
 # Setup
 
 > **New environment (2026-12-22).** Supabase project `ubgldtjpkeqyjhlsdtcj` (Frankfurt) has the baseline schema, all 7 Edge Functions, both Vault entries, the cron job, and these function secrets: `GOOGLE_OAUTH_CLIENT_ID`, `OAUTH_STATE_SECRET`, `HEALTH_WEBHOOK_SECRET`, `SYNC_CRON_SECRET`.
-> Still to do: `GOOGLE_OAUTH_CLIENT_SECRET` and `ANTHROPIC_API_KEY` function secrets, Google sign-in and redirect URLs in Supabase Auth, the new redirect URIs on the Google web client, the iOS OAuth client for `com.houzcetin.nazir`, the App Store Connect record, Codemagic, and the Google Health webhook subscriber (set a new `HEALTH_WEBHOOK_SECRET` then; the current value was not kept). Until the Google secret is set, `sync-worker` answers 500.
+> Still to do: `GOOGLE_OAUTH_CLIENT_SECRET` and `ANTHROPIC_API_KEY` function secrets, Google sign-in and redirect URLs in Supabase Auth, the new redirect URIs on the Google web client, the App Store Connect record, Codemagic, and the Google Health webhook subscriber (set a new `HEALTH_WEBHOOK_SECRET` then; the current value was not kept). Until the Google secret is set, `sync-worker` answers 500.
 > "Done" and "verified" dates below come from the earlier repository's environment.
 
 Secrets (keys, passwords) live only in `.env`, which is git-ignored. Flutter public settings live in the git-ignored `.env.json`, and local iOS Google IDs live in the git-ignored `app/ios/Flutter/Google.xcconfig`. This file holds IDs and steps only.
@@ -77,7 +77,7 @@ Dashboards:
 |---|---|---|---|
 | Web (Supabase sign-in + Google Health) | Web application | `83744150851-vu2gnmvalcrsm27rqlkp0uprenou7pe0.apps.googleusercontent.com` | Redirect URIs: `https://ubgldtjpkeqyjhlsdtcj.supabase.co/auth/v1/callback` and `https://ubgldtjpkeqyjhlsdtcj.supabase.co/functions/v1/health-oauth-callback` |
 | Android (debug) | Android | `83744150851-pjmue2tse9gcn8pnnum08sbojtnk7ai0.apps.googleusercontent.com` | Package `com.wearablecompanion.wearable_companion`, SHA-1 of the project owner's debug keystore `3C:19:59:B9:06:40:2F:3F:47:C9:EA:56:69:76:7F:D3:A0:C1:44:0A` |
-| iOS | iOS | `83744150851-ejo5s0dno0ugu4rqb22k0lvv8q6842l4.apps.googleusercontent.com` | Bundle ID `com.houzcetin.wearablecompanion` (old app; create a new iOS client for `com.houzcetin.nazir`) |
+| iOS | iOS | `83744150851-9jn3t7jklot8anochoerc4mf4d3862f5.apps.googleusercontent.com` | Bundle ID `com.houzcetin.nazir` |
 
 One web client serves both redirect flows. Its secret is in `.env` only and cannot be viewed again in the console; if it is lost, add a new secret on the client's page.
 
