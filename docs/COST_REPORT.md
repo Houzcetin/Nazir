@@ -22,7 +22,7 @@ Reporting period: ____ to ____ . Users counted: ____ (testers) / ____ (planned).
 
 ## 1. Supabase
 
-Project `ftgozpdlwcoiwynqcslh` in `eu-central-1` (Frankfurt). The organization is on the free plan as of 2026-11-11 (SETUP.md); confirm the current plan before filling this in.
+Project `ubgldtjpkeqyjhlsdtcj` in `eu-central-1` (Frankfurt). The organization is on the free plan as of 2026-11-11 (SETUP.md); confirm the current plan before filling this in.
 
 | Line | Formula / driver | Where to read it | Measured | Estimated | To fill |
 |---|---|---|---|---|---|

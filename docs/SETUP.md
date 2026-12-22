@@ -1,6 +1,8 @@
 # Setup
 
-> **New environment not set up yet (2026-12-22).** The project refs, URLs, client IDs and "done" dates below describe the environment of the earlier repository. Replace each value as the new Supabase project, Google clients, App ID and App Store record are created. Do not push this repository's schema to the old Supabase project.
+> **New environment (2026-12-22).** Supabase project `ubgldtjpkeqyjhlsdtcj` (Frankfurt) has the baseline schema, all 7 Edge Functions, both Vault entries, the cron job, and these function secrets: `GOOGLE_OAUTH_CLIENT_ID`, `OAUTH_STATE_SECRET`, `HEALTH_WEBHOOK_SECRET`, `SYNC_CRON_SECRET`.
+> Still to do: `GOOGLE_OAUTH_CLIENT_SECRET` and `ANTHROPIC_API_KEY` function secrets, Google sign-in and redirect URLs in Supabase Auth, the new redirect URIs on the Google web client, the iOS OAuth client for `com.houzcetin.nazir`, the App Store Connect record, Codemagic, and the Google Health webhook subscriber (set a new `HEALTH_WEBHOOK_SECRET` then; the current value was not kept). Until the Google secret is set, `sync-worker` answers 500.
+> "Done" and "verified" dates below come from the earlier repository's environment.
 
 Secrets (keys, passwords) live only in `.env`, which is git-ignored. Flutter public settings live in the git-ignored `.env.json`, and local iOS Google IDs live in the git-ignored `app/ios/Flutter/Google.xcconfig`. This file holds IDs and steps only.
 
@@ -39,7 +41,7 @@ The coach Edge Function picks its model API from secrets, so no code change is n
 
 Privacy trade-off, agreed by the team: on Gemini's free tier Google may use prompts and answers to improve its products, and people at Google may read them. Every coach question sends the user's daily summaries, so the consent text says this plainly. Gemini's free tier must not be offered to users in the EEA, Switzerland or the UK; use the paid tier or another provider there. Free-tier quota errors show as "coach busy".
 
-## Projects (created 2026-11-11)
+## Projects (Google Cloud 2026-11-11, Supabase 2026-12-22)
 
 | Service | Value |
 |---|---|
@@ -47,13 +49,13 @@ Privacy trade-off, agreed by the team: on Gemini's free tier Google may use prom
 | Google Cloud project number | `83744150851` (use this in webhook URLs) |
 | Google Health API | enabled (`health.googleapis.com`) |
 | Supabase organization | Wearable Health Companion (free plan) |
-| Supabase project ref | `ftgozpdlwcoiwynqcslh` |
-| Supabase URL | `https://ftgozpdlwcoiwynqcslh.supabase.co` |
+| Supabase project ref | `ubgldtjpkeqyjhlsdtcj` |
+| Supabase URL | `https://ubgldtjpkeqyjhlsdtcj.supabase.co` |
 | Supabase region | Frankfurt (`eu-central-1`) |
 
 Dashboards:
 - Google Cloud: https://console.cloud.google.com/home/dashboard?project=wearable-health-companion
-- Supabase: https://supabase.com/dashboard/project/ftgozpdlwcoiwynqcslh
+- Supabase: https://supabase.com/dashboard/project/ubgldtjpkeqyjhlsdtcj
 
 ## Google Auth Platform (done 2026-11-12)
 
@@ -73,7 +75,7 @@ Dashboards:
 
 | Name | Type | Client ID | Settings |
 |---|---|---|---|
-| Web (Supabase sign-in + Google Health) | Web application | `83744150851-vu2gnmvalcrsm27rqlkp0uprenou7pe0.apps.googleusercontent.com` | Redirect URIs: `https://ftgozpdlwcoiwynqcslh.supabase.co/auth/v1/callback` and `https://ftgozpdlwcoiwynqcslh.supabase.co/functions/v1/health-oauth-callback` |
+| Web (Supabase sign-in + Google Health) | Web application | `83744150851-vu2gnmvalcrsm27rqlkp0uprenou7pe0.apps.googleusercontent.com` | Redirect URIs: `https://ubgldtjpkeqyjhlsdtcj.supabase.co/auth/v1/callback` and `https://ubgldtjpkeqyjhlsdtcj.supabase.co/functions/v1/health-oauth-callback` |
 | Android (debug) | Android | `83744150851-pjmue2tse9gcn8pnnum08sbojtnk7ai0.apps.googleusercontent.com` | Package `com.wearablecompanion.wearable_companion`, SHA-1 of the project owner's debug keystore `3C:19:59:B9:06:40:2F:3F:47:C9:EA:56:69:76:7F:D3:A0:C1:44:0A` |
 | iOS | iOS | `83744150851-ejo5s0dno0ugu4rqb22k0lvv8q6842l4.apps.googleusercontent.com` | Bundle ID `com.houzcetin.wearablecompanion` (old app; create a new iOS client for `com.houzcetin.nazir`) |
 
@@ -128,7 +130,7 @@ The build writes the git-ignored `ios/Flutter/Google.xcconfig` and `.env.json` f
 ## Supabase Google sign-in (done 2026-11-12)
 Configured in `supabase/config.toml` under `[auth.external.google]` and pushed with:
 ```
-supabase config push --project-ref ftgozpdlwcoiwynqcslh
+supabase config push --project-ref ubgldtjpkeqyjhlsdtcj
 ```
 - Client IDs: web first, then iOS and Android (authorized for native sign-in).
 - The secret is read from `GOOGLE_OAUTH_CLIENT_SECRET` in `.env` when pushing; it is not in the file.
@@ -138,7 +140,7 @@ supabase config push --project-ref ftgozpdlwcoiwynqcslh
 - **Nonce check (changed 2026-11-19):** `skip_nonce_check = true`. Android worked with the check on, but iOS sign-in failed with it ("could not be verified"): the Google iOS SDK sets its own nonce, which cannot be passed to Supabase. Supabase still verifies the token signature, audience (our client IDs) and expiry.
 - **Emulator needs a Google Play image:** sign-in fails on images without the Play Store. Use an AVD built from `system-images;android-35;google_apis_playstore;x86_64` with a test-user Google account added.
 - **Account not linked to Google Health (verified 2026-11-12):** for a Google account that has never set up the Fitbit or Google Health app, `users/me/identity` returns `400 FAILED_PRECONDITION` "The account is not linked to Google Health." The callback reports this as `not_linked` and the app asks the user to set up the app first. A real connection needs a tester whose account has a Google Health profile.
-- **Callback logs:** `health-oauth-callback` logs the failure reason and, for Health API errors, Google's status and message (never tokens). Read them with `supabase logs --remote=ftgozpdlwcoiwynqcslh --search "health-oauth" --since 1h`.
+- **Callback logs:** `health-oauth-callback` logs the failure reason and, for Health API errors, Google's status and message (never tokens). Read them with `supabase logs --remote=ubgldtjpkeqyjhlsdtcj --search "health-oauth" --since 1h`.
 - **iOS configuration (done 2026-11-19):** the reversed-client URL scheme and native client ID now use local xcconfig build settings (see above). Xcode build and iPhone sign-in verified on 2026-11-19.
 - **Google Health wire shapes:** 13 `UNVERIFIED` markers in code (the wire-shape assumptions and the webhook keyset layout) in `supabase/functions/_shared/google.ts` and `mapping.ts`. Fixtures are synthetic. Check them against a real account first.
 - **First sync takes several runs:** the 35-day backfill is 324 jobs; one `sync-worker` call handles at most 200 jobs or about 40 seconds.
@@ -176,7 +178,7 @@ How the limits behave:
 
 **CLI only:** `SUPABASE_DB_PASSWORD` (read by the Supabase CLI) and `GOOGLE_CLOUD_PROJECT_NUMBER` (for manual gcloud/curl calls). Our code reads neither.
 
-**Vault entries** (read by `run_scheduled_sync()`): `project_url` (`https://ftgozpdlwcoiwynqcslh.supabase.co`) and `sync_cron_secret` (same value as `SYNC_CRON_SECRET`). If either is missing, the cron job only enqueues and logs `scheduled_sync_missing_configuration`.
+**Vault entries** (read by `run_scheduled_sync()`): `project_url` (`https://ubgldtjpkeqyjhlsdtcj.supabase.co`) and `sync_cron_secret` (same value as `SYNC_CRON_SECRET`). If either is missing, the cron job only enqueues and logs `scheduled_sync_missing_configuration`.
 
 **Cron job** `scheduled-sync`, every 15 minutes: queues the last 2 days for every active connection, then calls `sync-worker`. Check runs with:
 ```sql
