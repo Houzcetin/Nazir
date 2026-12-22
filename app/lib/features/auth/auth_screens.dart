@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,7 +28,10 @@ class WelcomeScreen extends StatelessWidget {
       return Scaffold(
         backgroundColor: AppColors.navy,
         body: LayoutBuilder(builder: (context, box) {
-          final artHeight = box.maxWidth * 460 / 390;
+          // Scaled to the width on phones; capped on wide screens so the title
+          // and button stay in view.
+          final full = box.maxWidth * 460 / 390;
+          final artHeight = box.maxWidth < 600 ? full : math.min(full, box.maxHeight * 0.5);
           return Stack(
             children: [
               Positioned(
@@ -126,22 +131,28 @@ class _WelcomeLanePainter extends CustomPainter {
   _WelcomeLanePainter(this.t);
   final double t;
 
-  // Drawn on a 390 × 460 board and scaled to the width.
+  // Drawn on a 390 × 460 board, scaled to the height and centred. When the
+  // screen is wider than the board, a straight run-in [lead] board units long
+  // reaches the left edge.
   static Path _curve(double y0, double c1x, double c2x, double c2y, double mx, double my,
-          double c3x, double c3y, double c4x, double c4y, double ex) =>
+          double c3x, double c3y, double c4x, double c4y, double ex, double lead) =>
       Path()
-        ..moveTo(-20, y0)
+        ..moveTo(-20 - lead, y0)
+        ..lineTo(-20, y0)
         ..cubicTo(c1x, y0, c2x, c2y, mx, my)
         ..cubicTo(c3x, c3y, c4x, c4y, ex, -160);
 
-  static final _centre = _curve(440, 120, 200, 340, 210, 240, 220, 140, 290, -20, 330);
-  static final _inner = _curve(392, 110, 165, 320, 172, 230, 179, 140, 250, -60, 282);
-  static final _outer = _curve(488, 130, 235, 360, 248, 250, 261, 140, 330, 20, 378);
+  static Path _centre(double lead) => _curve(440, 120, 200, 340, 210, 240, 220, 140, 290, -20, 330, lead);
+  static Path _inner(double lead) => _curve(392, 110, 165, 320, 172, 230, 179, 140, 250, -60, 282, lead);
+  static Path _outer(double lead) => _curve(488, 130, 235, 360, 248, 250, 261, 140, 330, 20, 378, lead);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final k = size.width / 390;
+    final k = size.height / 460;
+    final lead = math.max(0.0, (size.width / k - 390) / 2);
     canvas.scale(k);
+    canvas.translate(lead, 0);
+    final centre = _centre(lead);
     final draw = Curves.easeOutCubic.transform((t / 0.6).clamp(0.0, 1.0));
     final run = const Cubic(0.22, 0.9, 0.28, 1).transform(((t - 0.12) / 0.88).clamp(0.0, 1.0));
     void partial(Path path, Paint paint, double f) {
@@ -149,7 +160,7 @@ class _WelcomeLanePainter extends CustomPainter {
         canvas.drawPath(m.extractPath(0, m.length * f), paint);
       }
     }
-    partial(_centre, Paint()
+    partial(centre, Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 96
       ..color = AppColors.sleep, draw);
@@ -157,11 +168,12 @@ class _WelcomeLanePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.4
       ..color = Colors.white.withValues(alpha: 0.6);
-    partial(_inner, chalk, draw);
-    partial(_outer, chalk, (draw - 0.05).clamp(0.0, 1.0));
+    partial(_inner(lead), chalk, draw);
+    partial(_outer(lead), chalk, (draw - 0.05).clamp(0.0, 1.0));
     // The runner, along the middle of the lane.
-    final metric = _centre.computeMetrics().first;
-    final tangent = metric.getTangentForOffset(metric.length * 0.62 * run);
+    final metric = centre.computeMetrics().first;
+    final stop = lead + (metric.length - lead) * 0.62;
+    final tangent = metric.getTangentForOffset(stop * run);
     if (tangent != null && t > 0.12) {
       canvas.drawCircle(tangent.position, 16, Paint()..color = AppColors.ink);
       canvas.drawCircle(tangent.position, 13, Paint()..color = AppColors.volt);
