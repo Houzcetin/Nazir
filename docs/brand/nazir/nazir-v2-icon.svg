@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Nazir icon</title>
+  <defs><linearGradient id="gv2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E63E6"/><stop offset="1" stop-color="#1238A8"/></linearGradient></defs>
+  <rect width="512" height="512" rx="116" fill="url(#gv2)"/>
+  <g fill="none" stroke-linecap="round">
+  <circle cx="256" cy="256" r="170" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="40"/>
+  <circle cx="256" cy="256" r="170" stroke="#FFFFFF" stroke-width="40" stroke-dasharray="860 1068" transform="rotate(-90 256 256)"/>
+  <circle cx="256" cy="256" r="112" stroke="#7CC4F4" stroke-opacity=".3" stroke-width="40"/>
+  <circle cx="256" cy="256" r="112" stroke="#7CC4F4" stroke-width="40" stroke-dasharray="520 704" transform="rotate(-90 256 256)"/></g>
+  <circle cx="256" cy="256" r="62" fill="#0B1638"/>
+  <path d="M206 256 H230 L242 232 L258 284 L270 244 L278 256 H306" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360">
+  <title>Ritim logo</title>
+  <rect width="1000" height="360" fill="#FFFFFF"/>
+  <g transform="translate(70 70) scale(.4297)"><defs><linearGradient id="bgritimlight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B3275"/><stop offset="1" stop-color="#0B1638"/></linearGradient></defs>
+  <rect width="512" height="512" rx="116" fill="url(#bgritimlight)"/>
+  <g fill="none" stroke-width="36" stroke-linecap="round">
+  <circle cx="256" cy="256" r="168" stroke="#5B7BE0" stroke-dasharray="800 1056" transform="rotate(-90 256 256)"/>
+  <circle cx="256" cy="256" r="118" stroke="#F0625A" stroke-dasharray="520 742" transform="rotate(-90 256 256)"/>
+  <circle cx="256" cy="256" r="68" stroke="#3FBF86" stroke-dasharray="370 428" transform="rotate(-90 256 256)"/></g>
+  <circle cx="256" cy="256" r="20" fill="#D9F24B"/>
+</g>
+  <text x="330" y="208" font-family="Barlow, sans-serif" font-weight="700" font-size="128" letter-spacing="-3" fill="#10214F">Ritim</text>
+  <text x="336" y="262" font-family="Barlow, sans-serif" font-weight="600" font-size="24" letter-spacing="5" fill="#5A6785">FITBIT AIR COMPANION</text>
+</svg>

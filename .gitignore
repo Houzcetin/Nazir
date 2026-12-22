@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Supabase local state
+supabase/.branches/
+supabase/.temp/
+
+# Apple signing material and API keys (never commit)
+*.p8
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+AuthKey_*
+export_options.plist
+app/ios/Flutter/Google.xcconfig

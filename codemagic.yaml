@@ -1,0 +1,92 @@
+# Codemagic: iOS release build, App Store signing, upload to TestFlight.
+# Builds can go to internal testers and to external groups (public link).
+# Never submits to App Store review. External groups need Beta App Review:
+# adding a build to an external group in App Store Connect submits it.
+#
+# Set up once in Codemagic (values are entered there, never committed):
+#   - Team integrations > Developer Portal: an App Store Connect API key
+#     (App Manager role) named exactly "codemagic_asc".
+#   - App > Environment variables, group "app_config":
+#       SUPABASE_URL              https://<project-ref>.supabase.co
+#       SUPABASE_PUBLISHABLE_KEY  publishable (anon) key, mark Secret
+#       GOOGLE_WEB_CLIENT_ID      web OAuth client ID, mark Secret
+#       GOOGLE_IOS_CLIENT_ID      iOS OAuth client ID, mark Secret
+#       APP_STORE_APPLE_ID        numeric Apple ID from App Store Connect
+#                                 (App Information), not secret
+workflows:
+  ios-testflight:
+    name: iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    working_directory: app
+    integrations:
+      app_store_connect: codemagic_asc
+    environment:
+      flutter: 3.50.0
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.houzcetin.wearablecompanion
+      groups:
+        - app_config
+    scripts:
+      - name: Check required variables
+        script: |
+          missing=0
+          for name in SUPABASE_URL SUPABASE_PUBLISHABLE_KEY GOOGLE_WEB_CLIENT_ID GOOGLE_IOS_CLIENT_ID APP_STORE_APPLE_ID; do
+            if [ -z "${!name}" ]; then
+              echo "Missing environment variable: $name (add it to the app_config group)"
+              missing=1
+            fi
+          done
+          exit $missing
+      - name: Write app configuration (git-ignored files)
+        script: |
+          # Google sign-in settings read by ios/Flutter/Release.xcconfig.
+          CLIENT_PREFIX="${GOOGLE_IOS_CLIENT_ID%.apps.googleusercontent.com}"
+          cat > ios/Flutter/Google.xcconfig <<EOF
+          GOOGLE_IOS_CLIENT_ID = $GOOGLE_IOS_CLIENT_ID
+          GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.$CLIENT_PREFIX
+          EOF
+          # Dart defines read by lib/core/env.dart.
+          python3 - <<'PY'
+          import json, os
+          keys = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY",
+                  "GOOGLE_WEB_CLIENT_ID", "GOOGLE_IOS_CLIENT_ID"]
+          path = os.path.join(os.environ["CM_BUILD_DIR"], ".env.json")
+          with open(path, "w") as f:
+              json.dump({k: os.environ[k] for k in keys}, f)
+          PY
+          echo "Wrote ios/Flutter/Google.xcconfig and .env.json"
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Install pods
+        script: |
+          cd ios
+          pod install --repo-update
+      - name: Set up code signing settings on Xcode project
+        script: |
+          xcode-project use-profiles
+      - name: Build ipa
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          case "$LATEST" in ''|*[!0-9]*) LATEST=0 ;; esac
+          BUILD_NUMBER=$((LATEST + 1))
+          echo "Build number: $BUILD_NUMBER"
+          flutter build ipa --release \
+            --build-number="$BUILD_NUMBER" \
+            --export-options-plist=/Users/builder/export_options.plist \
+            --dart-define-from-file="$CM_BUILD_DIR/.env.json"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - flutter_drive.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        # Internal testers get the build after Apple finishes processing.
+        # External groups are added by hand in App Store Connect, which
+        # sends the build to Beta App Review. Never to App Store review.
+        submit_to_testflight: false
+        submit_to_app_store: false

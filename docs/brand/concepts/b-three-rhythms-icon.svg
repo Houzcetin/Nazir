@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Wearable Health Companion icon</title>
+  <defs><linearGradient id="bgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B3275"/><stop offset="1" stop-color="#0B1638"/></linearGradient></defs>
+  <rect width="512" height="512" rx="116" fill="url(#bgb)"/>
+  <g fill="none" stroke-width="36" stroke-linecap="round">
+  <circle cx="256" cy="256" r="168" stroke="#5B7BE0" stroke-dasharray="800 1056" transform="rotate(-90 256 256)"/>
+  <circle cx="256" cy="256" r="118" stroke="#F0625A" stroke-dasharray="520 742" transform="rotate(-90 256 256)"/>
+  <circle cx="256" cy="256" r="68" stroke="#3FBF86" stroke-dasharray="370 428" transform="rotate(-90 256 256)"/></g>
+  <circle cx="256" cy="256" r="20" fill="#D9F24B"/>
+</svg>

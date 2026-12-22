@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 400" width="1400" height="400">
+  <title>Wearable Health Companion logo</title>
+  <rect width="1400" height="400" fill="#0B1638"/>
+  <g transform="translate(70 70) scale(.5078)"><defs><linearGradient id="bgadark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B3275"/><stop offset="1" stop-color="#0B1638"/></linearGradient></defs>
+  <rect width="512" height="512" rx="116" fill="url(#bgadark)"/><circle cx="256" cy="256" r="150" fill="none" stroke="#D9F24B" stroke-width="40" stroke-linecap="round" stroke-dasharray="383 88.2" stroke-dashoffset="-44.1" transform="rotate(0 256 256)"/>
+  <path d="M96 256 H200 L226 196 L262 324 L290 226 L306 256 H416" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="380" y="190" font-family="Barlow, sans-serif" font-weight="700" font-size="92" letter-spacing="-1" fill="#FFFFFF">Wearable Health</text>
+  <text x="380" y="282" font-family="Barlow, sans-serif" font-weight="500" font-size="92" letter-spacing="-1" fill="#D9F24B">Companion</text>
+  <text x="384" y="326" font-family="Barlow, sans-serif" font-weight="600" font-size="26" letter-spacing="5" fill="#8A9BC9">FITBIT AIR COMPANION APP</text>
+</svg>

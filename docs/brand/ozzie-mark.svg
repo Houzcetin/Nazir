@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Wearable Health Companion mark</title>
+  <defs><clipPath id="mh"><circle cx="256" cy="268" r="131"/></clipPath></defs>
+  <circle cx="256" cy="256" r="204" fill="none" stroke="#1B2C5E" stroke-width="24"/>
+  <circle cx="256" cy="256" r="204" fill="none" stroke="#D9F24B" stroke-width="24" stroke-linecap="round" stroke-dasharray="1000 1282" transform="rotate(-90 256 256)"/>
+  <circle cx="134" cy="288" r="22" fill="#F3F5F9"/>
+  <circle cx="378" cy="288" r="22" fill="#F3F5F9"/>
+  <circle cx="256" cy="276" r="124" fill="#F3F5F9"/>
+  <path d="M131 270 C120 176 186 138 256 138 C326 138 392 176 381 270 C356 232 306 220 256 230 C206 220 156 232 131 270Z" fill="#3E63C9"/>
+  <path d="M118 222 Q256 158 394 222" fill="none" stroke="#D9F24B" stroke-width="34" clip-path="url(#mh)"/>
+  <path d="M202 298 q20 -22 40 0 M270 298 q20 -22 40 0" fill="none" stroke="#0B1638" stroke-width="13" stroke-linecap="round"/>
+  <path d="M220 336 q36 32 72 0" fill="none" stroke="#0B1638" stroke-width="13" stroke-linecap="round"/>
+</svg>

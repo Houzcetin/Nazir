@@ -1,0 +1,18 @@
+{
+  "dataPoints": [
+    {
+      "name": "users/me/dataTypes/daily-vo2-max/dataPoints/vo2",
+      "dailyVo2Max": {
+        "date": {
+          "year": 2026,
+          "month": 11,
+          "day": 11
+        },
+        "vo2Max": 42.37,
+        "cardioFitnessLevel": "GOOD",
+        "estimated": true,
+        "vo2MaxCovariance": 1.8
+      }
+    }
+  ]
+}
